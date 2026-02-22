@@ -608,9 +608,9 @@ class ControlHandler(simple_http_server.HttpServerHandler):
             content = self.postvars['ip_range']
 
             #check ip_range checksums, update if needed
-            default_digest = hashlib.md5(utils.to_bytes(front.ipv4_source.load_range_content(default=True))).hexdigest()
-            old_digest = hashlib.md5(utils.to_bytes(front.ipv4_source.load_range_content())).hexdigest()
-            new_digest = hashlib.md5(utils.to_bytes(content)).hexdigest()
+            default_digest = hashlib.sha256(utils.to_bytes(front.ipv4_source.load_range_content(default=True))).hexdigest()
+            old_digest = hashlib.sha256(utils.to_bytes(front.ipv4_source.load_range_content())).hexdigest()
+            new_digest = hashlib.sha256(utils.to_bytes(content)).hexdigest()
 
             if new_digest == default_digest:
                 front.ipv4_source.remove_user_range()

@@ -13,7 +13,7 @@ class TestSetPolicy(TestCase):
             "cmd": "set",
             "pac_policy": "all_X-Tunnel"
         }
-        r = requests.post(url, json=data, headers=headers)
+        r = requests.post(url, json=data, headers=headers, timeout=30)
         print(r.text)
 
     def test_set_smart(self):
@@ -25,7 +25,7 @@ class TestSetPolicy(TestCase):
             "cmd": "set",
             "pac_policy": "smart-router"
         }
-        r = requests.post(url, json=data, headers=headers)
+        r = requests.post(url, json=data, headers=headers, timeout=30)
         print(r.text)
 
     def test_match(self):

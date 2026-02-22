@@ -253,7 +253,7 @@ class HttpServerHandler():
 
         key = self.headers[b"Sec-WebSocket-Key"]
         self.WebSocket_key = key
-        digest = base64.b64encode(hashlib.sha1(key + self.WebSocket_MAGIC_GUID).hexdigest().decode('hex'))
+        digest = base64.b64encode(hashlib.sha256(key + self.WebSocket_MAGIC_GUID).hexdigest().decode('hex'))
         response = b'HTTP/1.1 101 Switching Protocols\r\n'
         response += b'Upgrade: websocket\r\n'
         response += b'Connection: Upgrade\r\n'

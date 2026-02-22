@@ -1066,7 +1066,7 @@ class ProxySession(object):
 
                 if len(payload) > 32:
                     checksum_str = utils.to_str(payload.get(32).tobytes())
-                    checksum = hashlib.md5(bytes(content[:-32])).hexdigest()
+                    checksum = hashlib.sha256(bytes(content[:-32])).hexdigest()
                     if checksum != checksum_str:
                         xlog.warn("checksum error:%s %s", checksum_str, checksum)
 

@@ -40,7 +40,7 @@ else:
 
 
 def get_table(key):
-    m = hashlib.md5()
+    m = hashlib.sha256()
     m.update(key)
     s = m.digest()
     a, b = struct.unpack('<QQ', s)

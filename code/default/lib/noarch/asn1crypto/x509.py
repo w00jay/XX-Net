@@ -1149,7 +1149,7 @@ class Name(Choice):
         """
 
         if self._sha1 is None:
-            self._sha1 = hashlib.sha1(self.dump()).digest()
+            self._sha1 = hashlib.sha256(self.dump()).digest()
         return self._sha1
 
     @property
@@ -2838,7 +2838,7 @@ class Certificate(Sequence):
         """
 
         if self._sha1 is None:
-            self._sha1 = hashlib.sha1(self.dump()).digest()
+            self._sha1 = hashlib.sha256(self.dump()).digest()
         return self._sha1
 
     @property

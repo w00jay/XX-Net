@@ -66,7 +66,7 @@ def EVP_BytesToKey(password, key_len, iv_len):
     m = []
     i = 0
     while len(b''.join(m)) < (key_len + iv_len):
-        md5 = hashlib.md5()
+        md5 = hashlib.sha256()
         data = password
         if i > 0:
             data = m[i - 1] + password

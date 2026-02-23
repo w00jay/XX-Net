@@ -30,7 +30,7 @@ __all__ = ['ciphers']
 
 def create_cipher(alg, key, iv, op, key_as_bytes=0, d=None, salt=None,
                   i=1, padding=1):
-    md5 = hashlib.md5()
+    md5 = hashlib.sha256()
     md5.update(key)
     md5.update(iv)
     rc4_key = md5.digest()

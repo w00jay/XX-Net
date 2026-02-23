@@ -247,7 +247,7 @@ class TestProtocol(TestCase):
         logger.debug(f"body:{body}")
 
     def test_pack_real_response(self):
-        res = requests.get("https://github.com")
+        res = requests.get("https://github.com", timeout=30)
         status = res.status_code
         headers = dict(res.headers)
         content = res.content
@@ -276,7 +276,7 @@ class TestProtocol(TestCase):
 
         request_headers, payload = pack_request(method, url, headers, body, kwargs)
 
-        res = requests.post("http://localhost:8080/_gh/", data=payload)
+        res = requests.post("http://localhost:8080/_gh/", data=payload, timeout=30)
 
         status_code, reason, res_headers, app_msg, body = unpack_response(res.content)
         logging.debug(f"status:{status_code}")

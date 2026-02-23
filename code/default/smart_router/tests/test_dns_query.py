@@ -44,7 +44,7 @@ class TestDnsQuery(TestCase):
         domain = "vs6.85po.com"
         for server in servers:
             url = server + "?name=" + domain + "&type=A"  # type need to map to Text.
-            r = requests.request("GET", url, headers={"accept": "application/dns-json"})
+            r = requests.request("GET", url, headers={"accept": "application/dns-json"}, timeout=30)
             ips = []
             if not r:
                 print(f"{server} failed")

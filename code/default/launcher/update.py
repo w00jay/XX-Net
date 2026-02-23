@@ -108,7 +108,7 @@ def sha1_file(filename):
     import hashlib
 
     BLOCKSIZE = 65536
-    hasher = hashlib.sha1()
+    hasher = hashlib.sha256()
     try:
         with open(filename, 'rb') as afile:
             buf = afile.read(BLOCKSIZE)
